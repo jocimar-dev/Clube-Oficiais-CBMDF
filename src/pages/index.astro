@@ -9,7 +9,6 @@ import { contact, membershipBenefits } from "../data/site";
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const upcomingEvents = (await getCollection('events'))
   .filter(({ data }) => (data.endDate ?? data.startDate).toISOString().slice(0, 10) >= today)
-  .filter(({ id }) => id !== 'dia-das-criancas')
   .sort((a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf())
   .slice(0, 1);
 const formatDate = (date: Date) => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(date);
@@ -30,21 +29,6 @@ const homeSchema = {
       <section class="club-life" aria-labelledby="club-life-title">
         <a class="club-photo" href="/estrutura" aria-label="Conhecer a estrutura do clube"><img src="/images/banner-piscina.jpg" alt="Piscina e área de lazer do Clube dos Oficiais CBMDF" width="800" height="520" loading="eager" fetchpriority="high" /></a>
         <div class="club-copy"><p class="eyebrow">APROVEITE O SEU CLUBE</p><h2 id="club-life-title">Mais tempo para o que faz bem.</h2><p>Um mergulho, uma partida entre amigos ou um encontro em família. Conheça nossos espaços e planeje sua próxima visita.</p><p class="club-spaces">Piscinas · Esporte · Churrasqueiras · Convivência</p><a class="text-link" href="/estrutura">Explore a estrutura <span aria-hidden="true">→</span></a></div>
-      </section>
-      <section class="home-kids-banner" aria-label="Banner da festa do Dia das Crianças">
-        <a class="home-kids-banner__poster" href="/eventos/dia-das-criancas.html" aria-label="Ver detalhes da festa do Dia das Crianças">
-          <img
-            src="/images/evento-dia-criancas-2026.jpeg"
-            alt="Cartaz da festa do Dia das Crianças do Clube dos Oficiais CBMDF — clique para ver detalhes"
-            loading="eager"
-          />
-        </a>
-        <div class="home-kids-banner__content">
-          <p class="home-kids-banner__eyebrow">Diversão para toda a família</p>
-          <h2>Dia das Crianças</h2>
-          <p>Prepare a criançada: <strong>12 de outubro, das 10h às 16h</strong>, tem animação, brinquedos infláveis, algodão-doce e pipoca. Diversão para curtir juntinhos em família!</p>
-          <a class="home-kids-banner__link" href="/eventos/dia-das-criancas.html">Confira os detalhes <span aria-hidden="true">→</span></a>
-        </div>
       </section>
       {upcomingEvents.map((event) => (
         <section class="next-event" data-event-until={(event.data.endDate ?? event.data.startDate).toISOString().slice(0, 10)} aria-labelledby={`event-${event.id}`}>
