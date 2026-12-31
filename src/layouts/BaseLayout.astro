@@ -105,9 +105,6 @@ const structuredData = [organizationSchema, ...pageSchemas, ...(breadcrumbSchema
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
-    <div class="site-construction-banner" role="status" aria-live="polite">
-      Site em constru&ccedil;&atilde;o: estamos atualizando conte&uacute;dos e informa&ccedil;&otilde;es.
-    </div>
     <slot />
     <script>
       import { inject, track } from "@vercel/analytics";
